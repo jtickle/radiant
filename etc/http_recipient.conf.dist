@@ -1,0 +1,26 @@
+# Radiant - HTTP Adapter - Example Recipient
+
+# In this file, under the [recipient] heading you may configure ONE HTTP recipient.
+# you may also include general HTTP Adapter configuration within this file, or use
+# the include= line under recipient configuration to include another config file.
+# Relative paths in include= will be relative to THIS file.
+# Each HTTP recipient should declare its own AMQP queue which will be bound
+# to the exchange given by amqp_exchange_ldi in global configuration
+#   queue - AMQP queue
+#   logfile - HTTP request log - if relative, relative to global http_request_log_base
+#   url - full URL to the endpoint
+#   user - HTTP basic auth username
+#   password - HTTP basic auth password
+#   sleepdelta - How long (seconds) to increase wait time between failures (default 30)
+#   sleepmax - How long maximum (seconds) to sleep between failures (defailt 300)
+
+[recipient]
+name = http_test
+include = httpadapter.conf
+queue = radiant_queue.http_test
+logfile = http_test_request.log
+url = http://example.com/my/application.php
+user = basic_auth_user
+password = basic_auth_password
+sleepdelta = 10
+sleepmax = 60

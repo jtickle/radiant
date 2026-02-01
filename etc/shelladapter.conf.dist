@@ -1,0 +1,30 @@
+# Radiant - Shell Adapter - Configuration
+
+# Default values are specified and commented out.  Optional values are
+# commented out.  Required values are left uncommented.
+
+[shelladapter]
+# Shell Call Logs
+shell_call_log_base = /log
+
+# LDI Exchange name
+exchange_ldi = radiant_exchange.ldi
+
+[log]
+### Logger Configuration
+# If log_file is set to '-', that means stdout.  Otherwise, abs path to file.
+# For log levels see https://docs.python.org/3/library/logging.html#levels
+path = -
+#level = INFO
+#fmt = {asctime} {levelname} {name}:{filename}:{lineno} {message}
+#style = {
+
+[amqp]
+### AMQP Connection
+host = localhost # anotherhost yetanotherhost
+#virtual_host = /
+#user = guest
+#password = guest
+#cacerts = /path/to/cacerts.pem
+#certfile = /path/to/chain-crts.pem
+#keyfile = /path/to/privkey.pem

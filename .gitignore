@@ -1,0 +1,11 @@
+*.pyc
+/*.conf
+/etc/*.conf
+build
+dist
+*.egg-info
+.vagrant
+pki
+venv
+.venv
+.vim

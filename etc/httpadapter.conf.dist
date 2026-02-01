@@ -1,0 +1,37 @@
+# Radiant - HTTP Adapter - Configuration
+
+# Default values are specified and commented out.  Optional values are
+# commented out.  Required values are left uncommented.
+
+[httpadapter]
+# In order to generate LDI events properly, HTTP Adapter needs to know its own
+# source IP address.  Specify an IP Address HTTP service that outputs just the
+# IP address of the requester.  Also specify how often sytem IP should be
+# refreshed in seconds.
+ip_service = http://ifconfig.co
+ip_requery = 30
+
+# Base path for HTTP request logs
+http_request_log_base = /log
+
+# LDI Exchange name
+exchange_ldi = radiant_exchange.ldi
+
+[log]
+### Logger Configuration
+# If log_file is set to '-', that means stdout.  Otherwise, abs path to file.
+# For log levels see https://docs.python.org/3/library/logging.html#levels
+#path = -
+#level = INFO
+#fmt = {asctime} {levelname} {name}:{filename}:{lineno} {message}
+#style = {
+
+[amqp]
+### AMQP Connection
+host = localhost # anotherhost yetanotherhost
+#virtual_host = /
+#user = guest
+#password = guest
+#cacerts = /path/to/cacerts.pem
+#certfile = /path/to/chain-crts.pem
+#keyfile = /path/to/privkey.pem

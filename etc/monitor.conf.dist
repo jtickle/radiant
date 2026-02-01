@@ -1,0 +1,34 @@
+# Radiant - Monitor - Configuration
+
+# This file can specify multiple Oracle connections and multiple Monitors.
+# Each oracle connection should be named like [connection NAME], where NAME
+# will be used by the 'connection' option under a 'monitor' section.  Each
+# monitor should be named like [monitor NAME], where NAME will be the service
+# name used by Nagios.  You can make as many monitors and databases as you like,
+# and connections will only be instantiated once even if used by multiple
+# monitors, but be aware that connecting to a lot of databases could really
+# slow this thing down.
+
+# Sample Oracle connection information
+[connection oracle]
+type = 
+host = 
+port = 
+inst = 
+user = 
+pass = 
+
+# Sample Monitor connection information for monitoring unhandled Radiant events
+[monitor radiant_unhandled]
+connection = oracle
+label = Unhandled Radiant Events in Oracle
+query = SELECT COUNT(*) FROM #unfortnately redacted
+# Optional Oracle CALL TIMEOUT in MS - if query does not return in this many ms, error
+#timeout = 30000
+
+# Sample Monitor connection information for monitoring in-process Radiant events
+[monitor radiant_processing]
+connection = oracle
+label = Unhandled Radiant Events in Oracle
+query = SELECT COUNT(*) FROM #unfortunately redacted
+#timeout = 30000

@@ -1,0 +1,15 @@
+[Unit]
+Description=Radiant HTTP Adapter for %I
+Wants=network.target network-online.target
+After=network.target network-online.target
+
+[Service]
+User=radiant
+Group=radiant
+Type=simple
+Restart=always
+RestartSec=30
+ExecStart=/opt/radiant/venv/bin/radiant-httpadapter -c /opt/radiant/etc/http_%i.conf
+
+[Install]
+WantedBy=multi-user.target

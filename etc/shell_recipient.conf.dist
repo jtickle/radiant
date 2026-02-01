@@ -1,0 +1,19 @@
+# Radiant - Shell Adapter - Configuration
+
+# Default values are specified and commented out.  Optional values are
+# commented out.  Required values are left uncommented.
+# Only events matching the `events` eqnm AND the `roles` role
+# will be selected for the shell. This really is built for
+# gam-createorupdate and nothing else...
+
+[recipient]
+name = shell_test
+include = shelladapter.conf
+queue = radiant_queue.shell_test
+cmd = /usr/local/bin/my-custom-script "{USERID_LOGONID}" "{GIVENNAME}" "{SURNAME}" "{USERTYPE}"
+logfile = shell_test.log
+events = ldiperson
+roles = provisioned_user
+role_generic = friend
+role_facstaff = facultystaff
+role_student = student

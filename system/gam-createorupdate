@@ -1,0 +1,48 @@
+#!/bin/bash
+
+if [ $# -ne 4 ]; then
+    >&2 echo "Usage: $0 USERNAME FIRSTNAME LASTNAME LEVEL"
+    >&2 echo "    USERNAME can be any alphanumeric string"
+    >&2 echo "    FIRSTNAME and LASTNAME can be any alphanum string with spaces if quoted"
+    >&2 echo "    LEVEL must be one of 'facstaff', 'student', 'generic', 'unknown'"
+    >&2 echo "    NOTE: OU will NOT change if the user exists outside the Managed OU tree already"
+    >&2 echo "          or user is in Archived tree"
+    exit 10
+fi
+
+. /etc/radiant-tools.conf
+
+OU=Unknown
+GAL=off
+case $4 in
+    facstaff) OU="/Managed/FacultyStaff" GAL="on" ;;
+    student) OU="/Managed/Inactive Student" GAL="on" ;;
+    generic) OU="/Managed/Generic" GAL="off" ;;
+    unknown) OU="/Managed/Unknown" GAL="on" ;;
+    *) echo "Unknown user level $4, bailing"; exit 99 ;;
+esac
+
+GAMRET=$($GAM info user "$1" 2>&1)
+STATUS=$(echo "$GAMRET" |egrep -o '^ERROR: [0-9]+' | cut -d' ' -f2)
+
+# If STATUS is 0, then update, only if in a managed OU
+if [ -z "$STATUS" ]; then
+    GOUP=$(echo "$GAMRET" | grep 'Google Org Unit Path' | cut -d: -f2)
+    FIRST=$(echo $GOUP | cut -d/ -f2)
+    if [ -z "$FIRST" -o x"$FIRST" == x"Migrated" -o x"$FIRST" == x"Managed" ] && [ $4 != "unknown" ] && [ $4 != "student" ]; then
+        $GAM update user "$1" firstname "$2" lastname "$3" gal "$GAL" org "$OU"
+        exit $?
+    else
+        >&2 echo "User $1 is in OU $GOUP which is unmanaged or it is a student. Name will be updated but OU will NOT be changed to $OU."
+        $GAM update user "$1" firstname "$2" lastname "$3"
+        exit $?
+    fi
+else
+    case $STATUS in
+        400) >&2 echo "FAIL - GAM ERROR 400 - identity exists but is not a user (may be a group)"; exit 11 ;;
+        403) >&2 echo "FAIL - GAM ERROR 403 - permission denied (may be oauth failure)"; exit 12 ;;
+        404) $GAM create user "$1" firstname "$2" lastname "$3" gal "$GAL" org "$OU" ; exit $? ;;
+        *)   >&2 echo "FAIL - UNKNOWN GAM ERROR $STATUS - output follows"; echo $GAMRET; exit 69 ;;
+    esac
+fi
+

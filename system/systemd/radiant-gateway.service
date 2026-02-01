@@ -1,0 +1,15 @@
+[Unit]
+Description=Radiant Gateway Service
+Wants=network.target network-online.target
+After=network.target network-online.target
+
+[Service]
+User=radiant
+Group=radiant
+Type=simple
+Restart=always
+RestartSec=10
+ExecStart=/opt/radiant/venv/bin/radiant-gateway -c /opt/radiant/etc/gateway.conf monitor
+
+[Install]
+WantedBy=multi-user.target

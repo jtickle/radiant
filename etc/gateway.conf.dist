@@ -1,0 +1,88 @@
+# Radiant - Gateway - Configuration
+
+# Default values are specified and commented out.  Optional values are
+# commented out.  Required values are left uncommented.
+
+[gateway]
+# How many messages to get in a batch
+batch = 50
+# How many seconds to wait between batches
+wait = 5
+### LDI Generator Configuration
+# Specify a Python Config file for the LDI Generator
+ldi_config_file = ldigenerator.conf
+
+### Message Debugging
+# Event Parameters get logged to this location.  Event Parameters are produced
+# even before a message is retrieved.
+params_log = /var/log/radiant/params.log
+# Raw messages get logged to this location.
+raw_log = /var/log/radiant/raw.log
+# LDI messages get logged to this location.
+ldi_log = /var/log/radiant/ldi.log
+
+### Message Passing
+# Configure AMQP Producer Exchange
+exchange_ldi = radiant_exchange.ldi
+
+[log]
+### Logger Configuration
+# If log_file is set to '-', that means stdout.  Otherwise, abs path to file.
+# For log levels see https://docs.python.org/3/library/logging.html#levels
+#path = /var/log/radiant/gateway.log
+#level = INFO
+#fmt = {asctime} {levelname} {name}:{filename}:{lineno} {message}
+#style = {
+
+[amqp]
+### AMQP Connection
+host = localhost # anotherhost yetanotherhost
+#virtual_host = /
+#user = guest
+#password = guest
+#cacerts = /path/to/cacerts.pem
+#certfile = /path/to/chain-crts.pem
+#keyfile = /path/to/privkey.pem
+
+[oracle]
+### Oracle Connection Values
+host = 
+#port = 1521
+user =
+password =
+inst =
+
+# Sorry to say, proprietary secret sauce has been redacted. The database structure
+# of Luminis and Banner are licensed by Ellucian and I cannot share that here.
+# If you can prove you have an agreement with Ellucian and would like the secret
+# sauce, reach out to me.
+
+# Setting dbreadonly to True will prevent any database writes
+#dbreadonly = False
+
+# Oracle Query for All Unhandled Events
+#query_unhandled_events = 
+
+# Oracle Query for All Events By EQNM
+#query_by_eqnm = 
+
+# Oracle Query for All Events By SEQNO Range
+#query_by_range = 
+
+# Oracle Update for Event Status Indicator
+#update_status_ind = 
+
+# Oracle Column Aliases
+#column_seqno = 
+#column_eqnm = 
+#column_parm_name = 
+#column_parm_value = 
+
+[eqnms]
+# Active EQNMs
+# ldiexample = enabled
+
+#[ldiexample]
+# Prepared statement and paramter configuration for LDIEXAMPLE events
+#query = SELECT * FROM package.get_example(:ID1, :ID2, :RECSTATUS)
+#params = SOURCEDID1,SOURCEDID2,RECSTATUS
